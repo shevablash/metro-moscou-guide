@@ -1,32 +1,184 @@
 
 /* CONFIGURATION DES 8 STATIONS */
+
 const STATIONS = [
- {id:1,nameFr:"Rimskaïa",nameRu:"Римская",descriptionFr:"Découvrez cette station emblématique du métro de Moscou.",x:68.7,y:51.5,videoUrl:""},
- {id:2,nameFr:"Dostoïevskaïa",nameRu:"Достоевская",descriptionFr:"Une nouvelle étape de notre voyage souterrain.",x:49.1,y:33.8,videoUrl:""},
- {id:3,nameFr:"Krasnyé Vorota",nameRu:"Красные ворота",descriptionFr:"Poursuivez votre découverte du métro moscovite.",x:60.5,y:41.5,videoUrl:""},
- {id:4,nameFr:"Komsomolskaïa",nameRu:"Комсомольская",descriptionFr:"L'histoire et l'architecture se rencontrent ici.",x:61.9,y:40.3,videoUrl:""},
- {id:5,nameFr:"Smolenskaïa",nameRu:"Смоленская",descriptionFr:"Explorez une autre facette du métro de Moscou.",x:36.5,y:51.9,videoUrl:""},
- {id:6,nameFr:"Arbatskaïa",nameRu:"Арбатская",descriptionFr:"Continuez votre itinéraire à travers la ville.",x:43.2,y:52.1,videoUrl:""},
- {id:7,nameFr:"Maïakovskaïa",nameRu:"Маяковская",descriptionFr:"Encore une étape avant la fin du voyage.",x:41.2,y:44.1,videoUrl:""},
- {id:8,nameFr:"Slavianski Boulevard",nameRu:"Славянский бульвар",descriptionFr:"La dernière étape de votre voyage dans le métro de Moscou.",x:15,y:56.7,videoUrl:""}
+ {
+  id:1,
+  nameFr:"Rimskaïa",
+  nameRu:"Римская",
+  descriptionFr:"Découvrez cette station emblématique du métro de Moscou.",
+  x:68.7,y:51.5,
+  videoUrl:"https://kinescope.io/pXbRGUz6pvLeNHnRruLE8r"
+ },
+ {
+  id:2,
+  nameFr:"Dostoïevskaïa",
+  nameRu:"Достоевская",
+  descriptionFr:"Une nouvelle étape de notre voyage souterrain.",
+  x:49.1,y:33.8,
+  videoUrl:""
+ },
+ {
+  id:3,
+  nameFr:"Krasnyé Vorota",
+  nameRu:"Красные ворота",
+  descriptionFr:"Poursuivez votre découverte du métro moscovite.",
+  x:60.5,y:41.5,
+  videoUrl:""
+ },
+ {
+  id:4,
+  nameFr:"Komsomolskaïa",
+  nameRu:"Комсомольская",
+  descriptionFr:"L'histoire et l'architecture se rencontrent ici.",
+  x:61.9,y:40.3,
+  videoUrl:""
+ },
+ {
+  id:5,
+  nameFr:"Smolenskaïa",
+  nameRu:"Смоленская",
+  descriptionFr:"Explorez une autre facette du métro de Moscou.",
+  x:36.5,y:51.9,
+  videoUrl:""
+ },
+ {
+  id:6,
+  nameFr:"Arbatskaïa",
+  nameRu:"Арбатская",
+  descriptionFr:"Continuez votre itinéraire à travers la ville.",
+  x:43.2,y:52.1,
+  videoUrl:""
+ },
+ {
+  id:7,
+  nameFr:"Maïakovskaïa",
+  nameRu:"Маяковская",
+  descriptionFr:"Encore une étape avant la fin du voyage.",
+  x:41.2,y:44.1,
+  videoUrl:""
+ },
+ {
+  id:8,
+  nameFr:"Slavianski Boulevard",
+  nameRu:"Славянский бульвар",
+  descriptionFr:"La dernière étape de votre voyage dans le métro de Moscou.",
+  x:15,y:56.7,
+  videoUrl:""
+ }
 ];
 
-const $=id=>document.getElementById(id);
-const viewport=document.querySelector(".map-viewport");
-const canvas=$("mapCanvas");
-const video=$("video");
+const $ = id => document.getElementById(id);
 
-let completed=0;
-let opened=null;
-let previousFocus=null;
-let cameraTimer=null;
+const viewport = document.querySelector(".map-viewport");
+const canvas = $("mapCanvas");
+
+let completed = 0;
+let opened = null;
+let previousFocus = null;
+let cameraTimer = null;
+
+let kinescopeFactory = null;
+let kinescopePlayer = null;
+let playerOpening = false;
 
 function save(){
   // Прогресс хранится только до перезагрузки страницы.
 }
 
-/* CAMERA */
+/* KINESCOPE API */
 
+window.onKinescopeIframeAPIReady = function(factory){
+  kinescopeFactory = factory;
+};
+
+function ensurePlayerContainer(){
+  let container = $("kinescopePlayer");
+
+  if(!container){
+    container = document.createElement("div");
+    container.id = "kinescopePlayer";
+    container.className = "kinescope-player";
+
+    const frame = document.querySelector(".video-frame");
+    frame.insertBefore(container, $("placeholder"));
+  }
+
+  return container;
+}
+
+async function destroyKinescopePlayer(){
+  if(kinescopePlayer){
+    const oldPlayer = kinescopePlayer;
+    kinescopePlayer = null;
+
+    try{
+      await oldPlayer.destroy();
+    }catch(error){
+      console.warn("Kinescope player cleanup:", error);
+    }
+  }
+
+  ensurePlayerContainer();
+}
+
+async function createKinescopePlayer(url, stationIndex){
+  if(!kinescopeFactory){
+    $("videoStatus").textContent =
+      "Le lecteur vidéo est en cours de chargement. Veuillez patienter.";
+
+    return;
+  }
+
+  if(playerOpening)return;
+
+  playerOpening = true;
+
+  try{
+    await destroyKinescopePlayer();
+
+    if(opened !== stationIndex)return;
+
+    const player = await kinescopeFactory.create(
+      "kinescopePlayer",
+      {
+        url:url,
+        size:{
+          width:"100%",
+          height:"100%"
+        },
+        behavior:{
+          preload:"none",
+          playsInline:true
+        }
+      }
+    );
+
+    kinescopePlayer = player;
+
+    player.on(player.Events.Ended,()=>{
+      if(opened === completed && opened === stationIndex){
+        finishStep();
+      }
+    });
+
+    player.on(player.Events.Error,()=>{
+      $("videoStatus").textContent =
+        "Une erreur est survenue lors du chargement de la vidéo.";
+    });
+
+  }catch(error){
+    console.error("Kinescope error:",error);
+
+    $("videoStatus").textContent =
+      "Impossible de charger la vidéo. Veuillez réessayer.";
+
+  }finally{
+    playerOpening = false;
+  }
+}
+
+/* CAMERA */
 
 function moveCamera(index, zoom=2.5){
  const station=STATIONS[index];
@@ -41,7 +193,6 @@ function moveCamera(index, zoom=2.5){
 
   if(!w || !h || !vr.width || !vr.height)return;
 
-  // Исходное положение карты по центру окна.
   const baseLeft=(vr.width-w)/2;
   const baseTop=(vr.height-h)/2;
 
@@ -65,7 +216,6 @@ function moveCamera(index, zoom=2.5){
   canvas.classList.add("camera-active");
  });
 }
-
 
 function resetCamera(){
  clearTimeout(cameraTimer);
@@ -109,9 +259,11 @@ function render(){
   b.className=`marker ${state}`;
   b.style.left=s.x+"%";
   b.style.top=s.y+"%";
+
   const label=document.createElement("span");
   label.textContent=i<completed?"✓":s.id;
   b.appendChild(label);
+
   b.title=s.nameFr;
   b.setAttribute("aria-label",`${s.id}. ${s.nameFr}`);
   b.disabled=i>completed;
@@ -134,8 +286,8 @@ function render(){
 
 /* VIDEO MODAL */
 
-function openStation(i){
- if(i>completed)return;
+async function openStation(i){
+ if(i>completed || playerOpening)return;
 
  opened=i;
  previousFocus=document.activeElement;
@@ -156,35 +308,34 @@ function openStation(i){
 
  $("complete").hidden=i<completed||!!s.videoUrl;
  $("placeholder").hidden=!!s.videoUrl;
- video.hidden=!s.videoUrl;
 
- video.pause();
- video.removeAttribute("src");
- video.load();
-
- if(s.videoUrl){
-  video.src=s.videoUrl;
-  video.load();
- }
+ ensurePlayerContainer();
 
  $("modal").classList.add("open");
  $("modal").setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";
  $("close").focus();
+
+ if(s.videoUrl){
+  await createKinescopePlayer(s.videoUrl,i);
+ }
 }
 
-function closeModal(){
+async function closeModal(){
  $("modal").classList.remove("open");
  $("modal").setAttribute("aria-hidden","true");
 
- video.pause();
+ opened=null;
+
+ await destroyKinescopePlayer();
+
  document.body.style.overflow="";
 
  if(previousFocus)previousFocus.focus();
 }
 
 function finishStep(){
- if(opened===null||opened!==completed)return;
+ if(opened===null || opened!==completed)return;
 
  completed=Math.min(8,completed+1);
  save();
@@ -200,16 +351,11 @@ function finishStep(){
    $("finish").setAttribute("aria-hidden","false");
   },1100);
  }else{
-  // La caméra accompagne le voyage vers la station suivante.
   moveCamera(completed);
  }
 }
 
 /* EVENTS */
-
-video.addEventListener("ended",()=>{
- if(opened===completed)finishStep();
-});
 
 $("complete").onclick=finishStep;
 $("close").onclick=closeModal;
@@ -268,7 +414,8 @@ $("replay").onclick=()=>{
 
 render();
 
-/* Responsive camera recalculation */
+/* RESPONSIVE CAMERA */
+
 window.addEventListener("resize",()=>{
  if(opened!==null){
   moveCamera(opened);
