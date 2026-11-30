@@ -306,7 +306,7 @@ async function openStation(i){
    ?"Vous avez déjà terminé cette étape. Vous pouvez revoir la vidéo."
    :"Regardez la vidéo jusqu’à la fin pour débloquer la suite.";
 
- $("complete").hidden=i<completed||!!s.videoUrl;
+ $("complete").hidden=i<completed;
  $("placeholder").hidden=!!s.videoUrl;
 
  ensurePlayerContainer();
