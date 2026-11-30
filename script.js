@@ -7,7 +7,7 @@ const STATIONS = [
  {id:4,nameFr:"Komsomolskaïa",nameRu:"Комсомольская",descriptionFr:"L'histoire et l'architecture se rencontrent ici.",x:61.9,y:40.3,videoUrl:""},
  {id:5,nameFr:"Smolenskaïa",nameRu:"Смоленская",descriptionFr:"Explorez une autre facette du métro de Moscou.",x:36.5,y:51.9,videoUrl:""},
  {id:6,nameFr:"Arbatskaïa",nameRu:"Арбатская",descriptionFr:"Continuez votre itinéraire à travers la ville.",x:43.2,y:52.1,videoUrl:""},
- {id:7,nameFr:"Maïakovskaïa",nameRu:"Маяковская",descriptionFr:"Encore une étape avant la fin du voyage.",x:41.6,y:44,videoUrl:""},
+ {id:7,nameFr:"Maïakovskaïa",nameRu:"Маяковская",descriptionFr:"Encore une étape avant la fin du voyage.",x:41.4,y:44.1,videoUrl:""},
  {id:8,nameFr:"Slavianski Boulevard",nameRu:"Славянский бульвар",descriptionFr:"La dernière étape de votre voyage dans le métro de Moscou.",x:15,y:56.7,videoUrl:""}
 ];
 
