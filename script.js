@@ -3,11 +3,11 @@
 const STATIONS = [
  {id:1,nameFr:"Rimskaïa",nameRu:"Римская",descriptionFr:"Découvrez cette station emblématique du métro de Moscou.",x:68.7,y:51.5,videoUrl:""},
  {id:2,nameFr:"Dostoïevskaïa",nameRu:"Достоевская",descriptionFr:"Une nouvelle étape de notre voyage souterrain.",x:49.1,y:33.8,videoUrl:""},
- {id:3,nameFr:"Krasnyé Vorota",nameRu:"Красные ворота",descriptionFr:"Poursuivez votre découverte du métro moscovite.",x:57,y:43.4,videoUrl:""},
+ {id:3,nameFr:"Krasnyé Vorota",nameRu:"Красные ворота",descriptionFr:"Poursuivez votre découverte du métro moscovite.",x:62,y:40.5,videoUrl:""},
  {id:4,nameFr:"Komsomolskaïa",nameRu:"Комсомольская",descriptionFr:"L'histoire et l'architecture se rencontrent ici.",x:61.9,y:40.3,videoUrl:""},
- {id:5,nameFr:"Smolenskaïa",nameRu:"Смоленская",descriptionFr:"Explorez une autre facette du métro de Moscou.",x:32.1,y:51.9,videoUrl:""},
- {id:6,nameFr:"Arbatskaïa",nameRu:"Арбатская",descriptionFr:"Continuez votre itinéraire à travers la ville.",x:43.2,y:51.3,videoUrl:""},
- {id:7,nameFr:"Maïakovskaïa",nameRu:"Маяковская",descriptionFr:"Encore une étape avant la fin du voyage.",x:42.1,y:41.6,videoUrl:""},
+ {id:5,nameFr:"Smolenskaïa",nameRu:"Смоленская",descriptionFr:"Explorez une autre facette du métro de Moscou.",x:37,y:51.9,videoUrl:""},
+ {id:6,nameFr:"Arbatskaïa",nameRu:"Арбатская",descriptionFr:"Continuez votre itinéraire à travers la ville.",x:43.2,y:52.1,videoUrl:""},
+ {id:7,nameFr:"Maïakovskaïa",nameRu:"Маяковская",descriptionFr:"Encore une étape avant la fin du voyage.",x:43.2,y:45,videoUrl:""},
  {id:8,nameFr:"Slavianski Boulevard",nameRu:"Славянский бульвар",descriptionFr:"La dernière étape de votre voyage dans le métro de Moscou.",x:15,y:56.7,videoUrl:""}
 ];
 
