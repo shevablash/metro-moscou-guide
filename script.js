@@ -8,7 +8,7 @@ const STATIONS = [
   nameRu:"Римская",
   descriptionFr:"Découvrez cette station emblématique du métro de Moscou.",
   x:68.7,y:51.5,
-  videoUrl:"https://kinescope.io/pXbRGUz6pvLeNHnRruLE8r"
+  videoUrl:"https://kinescope.io/pPeKfhFdKZ7CmvpL6Dxy6H"
  },
  {
   id:2,
@@ -16,7 +16,7 @@ const STATIONS = [
   nameRu:"Достоевская",
   descriptionFr:"Une nouvelle étape de notre voyage souterrain.",
   x:49.1,y:33.8,
-  videoUrl:"https://kinescope.io/s28AbTSXwJEmXwAfbAW8GD"
+  videoUrl:"https://kinescope.io/q7DmxrGTBwCHWbBXmqJjuU"
  },
  {
   id:3,
@@ -24,7 +24,7 @@ const STATIONS = [
   nameRu:"Красные ворота",
   descriptionFr:"Poursuivez votre découverte du métro moscovite.",
   x:60.5,y:41.5,
-  videoUrl:"https://kinescope.io/qxijJj8Q2MLyS9wmidqZDv"
+  videoUrl:"https://kinescope.io/sCkXSfrxnP8tHKxp321fpe"
  },
  {
   id:4,
@@ -32,7 +32,7 @@ const STATIONS = [
   nameRu:"Комсомольская",
   descriptionFr:"L'histoire et l'architecture se rencontrent ici.",
   x:61.9,y:40.3,
-  videoUrl:"https://kinescope.io/hTdF3FahUiKceHu3BMnY3J"
+  videoUrl:"https://kinescope.io/jCyTwimvvVFtGGVDKeYfuz"
  },
  {
   id:5,
@@ -40,7 +40,7 @@ const STATIONS = [
   nameRu:"Смоленская",
   descriptionFr:"Explorez une autre facette du métro de Moscou.",
   x:36.5,y:51.9,
-  videoUrl:"https://kinescope.io/wZrFPeMqVgDFQUhv8xHA1J"
+  videoUrl:"https://kinescope.io/udnj8w1jgzVdcXdwMPfSXt"
  },
  {
   id:6,
@@ -48,7 +48,7 @@ const STATIONS = [
   nameRu:"Арбатская",
   descriptionFr:"Continuez votre itinéraire à travers la ville.",
   x:43.2,y:52.1,
-  videoUrl:"https://kinescope.io/vuPACSY8wQKJLihG22YMmB"
+  videoUrl:"https://kinescope.io/f7SvfwaKi1oy9BEaAyuGuT"
  },
  {
   id:7,
@@ -56,7 +56,7 @@ const STATIONS = [
   nameRu:"Маяковская",
   descriptionFr:"Encore une étape avant la fin du voyage.",
   x:41.2,y:44.1,
-  videoUrl:"https://kinescope.io/7ZwMJRjE6eRDjUJKaFrWkv"
+  videoUrl:"https://kinescope.io/vXwuJnaqD837X8nYrnBTNA"
  },
  {
   id:8,
@@ -64,7 +64,7 @@ const STATIONS = [
   nameRu:"Славянский бульвар",
   descriptionFr:"La dernière étape de votre voyage dans le métro de Moscou.",
   x:15,y:56.7,
-  videoUrl:"https://kinescope.io/wEKH6bA4MVyqFpQskv2vmo"
+  videoUrl:"https://kinescope.io/4nwkd9Hry5Q2wxSGPjKAAG"
  }
 ];
 
